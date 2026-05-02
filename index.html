@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoCiclo: Dominio de la Economía - App Educativa</title>
+    <!-- CSS: Diseño Profesional, Accesible y Responsivo -->
+    <style>
+        :root {
+            --primary-dark: #1a252f;
+            --secondary-blue: #2980b9;
+            --accent-gold: #f39c12;
+            --success-green: #27ae60;
+            --danger-red: #c0392b;
+            --bg-light: #f4f7f6;
+            --text-main: #2c3e50;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; }
+
+        /* Accesibilidad: Indicador de foco */
+        :focus { outline: 3px solid var(--accent-gold); outline-offset: 2px; }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary-blue));
+            color: var(--white);
+            padding: 3rem 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        h2 { color: var(--secondary-blue); margin-bottom: 1.2rem; border-bottom: 2px solid #eee; padding-bottom: 8px; }
+
+        /* 1. Teoría con Ejemplos Cotidianos */
+        .chart-img {
+            display: block;
+            max-width: 600px;
+            width: 100%;
+            margin: 1.5rem auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .phase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .phase-card {
+            background: #fdfdfd;
+            border: 1px solid #eee;
+            padding: 1.2rem;
+            border-radius: 10px;
+            border-top: 5px solid var(--secondary-blue);
+        }
+
+        .example-tag {
+            display: block;
+            margin-top: 10px;
+            background: #eef7fd;
+            color: #01579b;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+
+        /* 2. Laboratorio de Situaciones */
+        .lab-ui {
+            background: #fffbe6;
+            border: 2px dashed var(--accent-gold);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .event-display {
+            font-size: 1.2rem;
+            font-weight: bold;
+            min-height: 80px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-choice { background: var(--secondary-blue); color: white; }
+        .btn-choice:hover { background: var(--primary-dark); }
+
+        /* 3. Quiz de 10 Preguntas */
+        .quiz-option {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            text-align: left;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .correct { background: var(--success-green) !important; color: white; }
+        .wrong { background: var(--danger-red) !important; color: white; }
+
+        .progress-container {
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+        #progress-bar { height: 100%; background: var(--success-green); width: 0%; transition: width 0.3s; }
+
+        .hidden { display: none; }
+
+        @media (max-width: 600px) { .btn-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>EcoCiclo: El Pulso de las Naciones</h1>
+        <p>Aprende, Clasifica y Domina el Ciclo Económico</p>
+    </header>
+
+    <!-- BLOQUE 1: EXPLICACIÓN PROFUNDA -->
+    <section class="card">
+        <h2>1. Comprendiendo los Ciclos Económicos</h2>
+        <p>La economía es como el clima: no es siempre soleada. Los <strong>ciclos económicos</strong> son las variaciones (subidas y bajadas) en la producción y el empleo de un país.</p>
+        
+        <img src="https://s1.significados.com/foto/grafica-del-ciclo-economico.jpg" alt="Gráfica del ciclo económico" class="chart-img">
+
+        <div class="phase-grid">
+            <article class="phase-card">
+                <h3>📈 Recuperación</h3>
+                <p>Es el despertar. Hay optimismo y las empresas empiezan a invertir de nuevo.</p>
+                <span class="example-tag">🏠 Vida real: Tu vecino decide remodelar su casa porque consiguió un mejor empleo.</span>
+            </article>
+            <article class="phase-card" style="border-top-color: var(--success-green);">
+                <h3>🚀 Auge</h3>
+                <p>Punto máximo. Casi todo el mundo tiene trabajo y las tiendas están llenas.</p>
+                <span class="example-tag">🛍️ Vida real: Es difícil conseguir mesa en un restaurante porque todos tienen dinero para salir.</span>
+            </article>
+            <article class="phase-card" style="border-top-color: var(--accent-gold);">
+                <h3>📉 Recesión</h3>
+                <p>El enfriamiento. Las familias ahorran más y gastan menos, las ventas caen.</p>
+                <span class="example-tag">🚗 Vida real: Las personas prefieren arreglar su auto viejo en lugar de comprar uno nuevo.</span>
+            </article>
+            <article class="phase-card" style="border-top-color: var(--danger-red);">
+                <h3>🕳️ Depresión</h3>
+                <p>Fase crítica. Desempleo alto y muchas empresas cierran por falta de clientes.</p>
+                <span class="example-tag">🚫 Vida real: Ves muchos locales comerciales con carteles de "Se Arrienda" o "Cerrado".</span>
+            </article>
+        </div>
+
+        <div style="background: #eef2f3; padding: 1rem; border-radius: 8px; margin-top: 1.5rem;">
+            <strong>¿Por qué son importantes?</strong> Estos ciclos sirven para que el Gobierno tome decisiones: si hay mucho Auge, frena la inflación; si hay Depresión, crea subsidios para ayudar a los ciudadanos.
+        </div>
+    </section>
+
+    <!-- BLOQUE 2: LABORATORIO DE SITUACIONES -->
+    <section class="card">
+        <h2>2. Laboratorio de Situaciones</h2>
+        <p>Lee el caso real y clasifícalo en su fase correspondiente:</p>
+        <div class="lab-ui">
+            <div id="lab-event" class="event-display">Cargando situación...</div>
+            <div class="btn-grid">
+                <button class="btn btn-choice" onclick="checkLab('Recuperación')">Recuperación</button>
+                <button class="btn btn-choice" onclick="checkLab('Auge')">Auge</button>
+                <button class="btn btn-choice" onclick="checkLab('Recesión')">Recesión</button>
+                <button class="btn btn-choice" onclick="checkLab('Depresión')">Depresión</button>
+            </div>
+            <p id="lab-feedback" style="margin-top: 1rem; font-weight: bold;"></p>
+        </div>
+    </section>
+
+    <!-- BLOQUE 3: QUIZ DE 10 PREGUNTAS -->
+    <section class="card">
+        <h2>3. Quiz de Maestría Económica</h2>
+        <div id="quiz-area">
+            <div class="progress-container"><div id="progress-bar"></div></div>
+            <p id="quiz-question" style="font-size: 1.1rem; font-weight: bold; margin-bottom: 1rem;"></p>
+            <div id="quiz-options"></div>
+            <p style="margin-top: 1rem;">Puntaje: <span id="score-display">0</span></p>
+        </div>
+        <div id="quiz-result" class="hidden" style="text-align: center;">
+            <h3>¡Reto Finalizado!</h3>
+            <p id="final-summary" style="font-size: 1.2rem; margin: 1rem 0;"></p>
+            <button class="btn btn-choice" onclick="location.reload()">Reiniciar Aplicación</button>
+        </div>
+    </section>
+</div>
+
+<script>
+    /* JAVASCRIPT: Funcionalidad Modular y Gamificación */
+
+    // --- DATOS LABORATORIO ---
+    const labEvents = [
+        { txt: "Las fábricas de textiles contratan 500 nuevos empleados tras un año de pérdidas.", ans: "Recuperación" },
+        { txt: "Los centros comerciales reportan que no cabe un alma y las ventas baten récords.", ans: "Auge" },
+        { txt: "Muchas familias cancelan sus suscripciones de streaming para ahorrar dinero.", ans: "Recesión" },
+        { txt: "El desempleo alcanza su nivel más alto en 10 años y el hambre aumenta.", ans: "Depresión" }
+    ];
+    let currentLab = 0;
+
+    function loadLab() {
+        document.getElementById('lab-event').innerText = labEvents[currentLab].txt;
+    }
+
+    function checkLab(choice) {
+        const feedback = document.getElementById('lab-feedback');
+        if(choice === labEvents[currentLab].ans) {
+            feedback.innerText = "¡Correcto! Análisis acertado.";
+            feedback.style.color = "var(--success-green)";
+            setTimeout(() => {
+                currentLab = (currentLab + 1) % labEvents.length;
+                feedback.innerText = "";
+                loadLab();
+            }, 1500);
+        } else {
+            feedback.innerText = "Incorrecto. Intenta analizar la situación nuevamente.";
+            feedback.style.color = "var(--danger-red)";
+        }
+    }
+
+    // --- DATOS QUIZ (10 PREGUNTAS) ---
+    const quizData = [
+        { q: "¿Qué mide principalmente el ciclo económico?", options: ["La población", "El PIB y el Empleo", "El clima"], correct: 1 },
+        { q: "Punto más alto donde la economía está 'a tope':", options: ["Auge", "Valle", "Recesión"], correct: 0 },
+        { q: "¿En qué fase el desempleo es masivo y las empresas cierran?", options: ["Auge", "Depresión", "Recuperación"], correct: 1 },
+        { q: "La fase donde la confianza vuelve y el consumo sube es:", options: ["Recesión", "Recuperación", "Depresión"], correct: 1 },
+        { q: "Durante el Auge, ¿qué suele suceder con los precios?", options: ["Bajan", "Se mantienen", "Suelen subir (Inflación)"], correct: 2 },
+        { q: "¿Cuál es la función de entender los ciclos?", options: ["Predecir crisis", "Gastar más", "Viajar"], correct: 0 },
+        { q: "Si las ventas de autos caen un 30%, estamos en:", options: ["Recuperación", "Recesión", "Auge"], correct: 1 },
+        { q: "¿Qué fase sigue inmediatamente después de la Recesión?", options: ["Depresión", "Auge", "Recuperación"], correct: 0 },
+        { q: "El punto más bajo del ciclo se llama también:", options: ["Cima", "Pico", "Valle"], correct: 2 },
+        { q: "¿Es el ciclo económico una línea recta perfecta?", options: ["Sí", "No, son fluctuaciones", "Solo en países ricos"], correct: 1 }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+
+    function loadQuiz() {
+        const q = quizData[currentQ];
+        document.getElementById('quiz-question').innerText = `${currentQ + 1}. ${q.q}`;
+        const optionsBox = document.getElementById('quiz-options');
+        optionsBox.innerHTML = "";
+        
+        // Barra de progreso
+        document.getElementById('progress-bar').style.width = `${(currentQ / quizData.length) * 100}%`;
+
+        q.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.innerText = opt;
+            btn.className = "quiz-option";
+            btn.onclick = () => checkQuiz(idx, btn);
+            optionsBox.appendChild(btn);
+        });
+    }
+
+    function checkQuiz(idx, btn) {
+        const correct = quizData[currentQ].correct;
+        const allBtns = document.querySelectorAll('.quiz-option');
+        allBtns.forEach(b => b.disabled = true);
+
+        if(idx === correct) {
+            btn.classList.add('correct');
+            score += 10;
+        } else {
+            btn.classList.add('wrong');
+            allBtns[correct].classList.add('correct');
+        }
+
+        document.getElementById('score-display').innerText = score;
+
+        setTimeout(() => {
+            currentQ++;
+            if(currentQ < quizData.length) {
+                loadQuiz();
+            } else {
+                showQuizResult();
+            }
+        }, 1500);
+    }
+
+    function showQuizResult() {
+        document.getElementById('quiz-area').classList.add('hidden');
+        document.getElementById('quiz-result').classList.remove('hidden');
+        document.getElementById('final-summary').innerText = `Has obtenido ${score} puntos de 100 posibles.`;
+    }
+
+    // Inicialización
+    window.onload = () => {
+        loadLab();
+        loadQuiz();
+    };
+</script>
+</body>
+</html>
